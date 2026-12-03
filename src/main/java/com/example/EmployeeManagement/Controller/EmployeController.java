@@ -18,4 +18,24 @@ public class EmployeController {
     public List<Employee> addEmp(@RequestBody List<Employee> employees){
         return employeService.addAllEmp(employees);
     }
+
+    @GetMapping("/getAll")
+    public List<Employee> getAll(){
+        return employeService.getAllEmp();
+    }
+
+    @GetMapping("/get/{id}")
+    public Employee getById(@PathVariable int id){
+        return employeService.getEmpById(id);
+    }
+
+    @PutMapping("/update/{id}")
+    public Employee updateEmp(@PathVariable int id ,@RequestBody Employee employee){
+        return employeService.updateEmployee(id ,employee);
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public String deleteById(@PathVariable int id){
+        return employeService.deleteById(id);
+    }
 }
