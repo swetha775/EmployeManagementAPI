@@ -1,11 +1,11 @@
 package com.example.EmployeeManagement.Service;
 
 import com.example.EmployeeManagement.Entity.Employee;
+import com.example.EmployeeManagement.Exception.EmployeeNotFoundException;
 import com.example.EmployeeManagement.Repository.EmployeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -25,10 +25,7 @@ public class EmployeeService {
 
     public Employee getEmpById(int id) {
         return employeRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "Employee not found with ID: " + id
-                ));
+                .orElseThrow(() -> new EmployeeNotFoundException("Employee ID is not found"));
     }
 
     public Employee updateEmployee(Integer id, Employee employee) {
@@ -49,5 +46,24 @@ public class EmployeeService {
         Employee emp = getEmpById(id);
         employeRepository.delete(emp);
         return "Employee deleted successfull";
+    }
+
+    public List<Employee> findByName(String name) {
+        return employeRepository.findByEmployeeNameContainingIgnoreCase(name);
+    }
+
+    public List<Employee> searchByEmail(String email) {
+        return employeRepository.findByEmailIgnoreCase(email);
+    }
+
+    public List<Employee> filterByDepartment(String department) {
+        return employeRepository.findByDepartmentIgnoreCase(department);
+    }
+
+    public List<Employee> sortByEmployee(String name, String direction) {
+
+        Sort sort = direction.equalsIgnoreCase("desc")
+                ?Sort.by(name).descending():Sort.by(name).ascending();
+        return employeRepository.findAll(sort);
     }
 }
