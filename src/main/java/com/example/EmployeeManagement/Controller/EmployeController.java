@@ -5,6 +5,7 @@ import com.example.EmployeeManagement.Service.EmployeeService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -72,6 +73,22 @@ public class EmployeController {
     public List<Employee> sortOrder(@RequestParam String name ,
                                     @RequestParam(defaultValue = "asc") String direction){
         return employeService.sortByEmployee(name , direction);
+    }
+    //Pagination
+    @GetMapping("/pagination")
+    public Page<Employee> getEmployees(@RequestParam(defaultValue = "0") int page ,
+                                       @RequestParam(defaultValue = "5") int size ,
+                                       @RequestParam(defaultValue = "employeeName") String name ,
+                                       @RequestParam(defaultValue = "asc") String direction){
+        return employeService.getEmployees(page, size, name,direction);
+    }
+
+    //Dynamic Search Employee
+    @GetMapping("/search")
+    public List<Employee> DynamicSearchEmployee(@RequestParam(required = false) String name,
+                                                @RequestParam(required = false) String department ,
+                                                @RequestParam(required = false) Double salary){
+        return employeService.DynamicSearchEmployee(name ,department ,salary);
     }
 
 }
